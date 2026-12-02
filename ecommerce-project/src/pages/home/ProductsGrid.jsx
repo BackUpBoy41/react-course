@@ -1,31 +1,21 @@
 import axios from 'axios';
-import { Header } from '../components/Header';
+import { Header } from '../../components/Header';
 import './HomePage.css';
-import {useEffect, useState} from 'react';
+import { useEffect, useState } from 'react';
+import { formatMoney } from '../../utils/money';
 
-export function HomePage(){
-  const [products, setProducts] = useState([]);
 
-  useEffect(()=>{
 
-  axios.get('http://localhost:3000/api/products')
-    .then((response)=>{
-      setProducts(response.data);
-     });
-  },[]);
+export function ProductsGrid({products}) {
   return (
-    <>
-    <title>Ecommerce Project</title>
-    <Header />
-    <div className="home-page">
-      <div className="products-grid">
-        {products.map((product) => {
-          return (
-            
+  <div className="products-grid">
+    {products.map((product) => {
+      return (
+
         <div key={product.id} className="product-container">
           <div className="product-image-container">
             <img className="product-image"
-              src={product.image}/>
+              src={product.image} />
           </div>
 
           <div className="product-name limit-text-to-2-lines">
@@ -34,14 +24,14 @@ export function HomePage(){
 
           <div className="product-rating-container">
             <img className="product-rating-stars"
-              src={`images/ratings/rating-${ product.rating.stars * 10}.png`}/>
+              src={`images/ratings/rating-${product.rating.stars * 10}.png`} />
             <div className="product-rating-count link-primary">
               {product.rating.count}
             </div>
           </div>
 
           <div className="product-price">
-            ${ (product.priceCents /100).toFixed(2) }
+            ${formatMoney(product.priceCents)}
           </div>
 
           <div className="product-quantity-container">
@@ -69,11 +59,9 @@ export function HomePage(){
           <button className="add-to-cart-button button-primary">
             Add to Cart
           </button>
-         </div>
-        );
-      })}
-      </div>
-    </div>
-    </>
+        </div>
+      );
+    })}
+  </div>
   );
 }
