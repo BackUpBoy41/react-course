@@ -1,27 +1,28 @@
 import axios from 'axios';
 import { Header } from '../../components/Header';
 import './HomePage.css';
-import {useEffect, useState} from 'react';
+import { useEffect, useState } from 'react';
 import { formatMoney } from '../../utils/money';
-import {ProductsGrid} from '../home/ProductsGrid.jsx';
+import { ProductsGrid } from '../home/ProductsGrid.jsx';
 
-export function HomePage({cart}){
+export function HomePage({ cart, loadCart }) {
   const [products, setProducts] = useState([]);
 
-  useEffect(()=>{
-
-  axios.get('/api/products')
-    .then((response)=>{
-      setProducts(response.data);
-     });
-  },[]);
+  useEffect(() => {
+    const getHomeData = async () =>{
+    const response = await axios.get('/api/products');
+    setProducts(response.data);
+    }
+  
+  getHomeData();
+  }, []);
   return (
     <>
-    <title>Ecommerce Project</title>
-    <Header cart={cart}/>
-    <div className="home-page">
-      <ProductsGrid products={products} />
-    </div>
+      <title>Ecommerce Project</title>
+      <Header cart={cart} />
+      <div className="home-page">
+        <ProductsGrid products={products} loadCart={loadCart}/>
+      </div>
     </>
   );
 }
