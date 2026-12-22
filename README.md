@@ -1,5 +1,7 @@
 # React E-commerce
 
+Note : l'affichage de l'application peut prendre quelques instants en raison du démarrage à froid du serveur en cas d'inactivité (cold start).
+
 [Accéder à la démonstration en ligne](https://react-course-ecommerce-project.onrender.com/)
 
 ## Historique du développement
