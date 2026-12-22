@@ -24,7 +24,9 @@ export function Product({ product, loadCart }) {
       <div className="product-container" data-testid="product-container">
         <div className="product-image-container">
           <img className="product-image"
-            src={product.image} data-testid="product-image" />
+            src={product.image} data-testid="product-image"  
+            loading="lazy"
+            />
         </div>
 
         <div className="product-name limit-text-to-2-lines">
